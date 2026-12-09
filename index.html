@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 @media(max-width:800px){.hero,.meeting{grid-template-columns:1fr;gap:26px}.hero{padding-block:32px}.meeting{padding-block:40px}figure{min-height:330px}}
 @media(max-width:540px){.wrap{width:calc(100% - 36px)}.links>a:first-child{display:none}.links .button{padding:8px 10px;font-size:.86rem}.brand{font-size:.88rem}.cards,form{grid-template-columns:1fr;gap:16px}form{padding:17px}figure{min-height:235px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.privacy{margin:0;min-width:0;border:1px solid var(--line);border-radius:4px;padding:14px}.privacy legend{font-weight:700}.privacy ul{padding-left:20px;margin:0 0 12px;font-size:.9rem}.privacy-check{display:flex;align-items:flex-start;gap:8px}.privacy-check input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--green)}
+.privacy{margin:0;min-width:0;border:1px solid var(--line);border-radius:4px;padding:14px}.privacy-details{margin-top:6px}.privacy-details summary{width:fit-content;cursor:pointer;color:#185abd;font-size:.9rem;font-weight:700}.privacy ul{padding-left:20px;margin:0 0 12px;font-size:.9rem}.privacy-check{display:flex;align-items:flex-start;gap:8px}.privacy-check input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--green)}
 </style>
 </head>
 <body>
@@ -88,7 +88,9 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <label><span>공사 마감일 <span class="field-optional">(선택)</span></span><input name="workEnd" type="date"></label>
 <label class="full"><span>공사 계획 <span class="field-optional">(선택)</span></span><textarea name="description" rows="4" maxlength="1500"></textarea></label>
 <label class="full"><span>현장 사진·도면 <span class="field-optional">(선택)</span></span><input id="attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="file-hint"><span class="hint" id="file-hint">JPG, PNG, WebP, PDF · 최대 5개, 파일당 10MB</span></label>
-<fieldset class="full privacy"><legend>개인정보 수집·이용 안내</legend>
+<fieldset class="full privacy" aria-label="개인정보 수집·이용 동의">
+<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label>
+<details class="privacy-details"><summary>내용보기</summary>
 <ul id="privacy-terms">
 <li><strong>수집·이용 목적</strong> · 신청 확인, 연락 및 미팅 일정 조율</li>
 <li><strong>필수 항목</strong> · 성함, 전화번호, 공사 현장, 현장 구분, 평형</li>
@@ -96,7 +98,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <li><strong>보유·이용 기간</strong> · 신청에 대한 상담 및 미팅 조율이 종료될 때까지</li>
 <li><strong>동의 거부</strong> · 동의를 거부할 수 있으며, 거부 시 이 신청서를 제출할 수 없습니다. 선택 항목은 비워도 됩니다.</li>
 </ul>
-<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" aria-describedby="privacy-terms" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label>
+</details>
 </fieldset>
 <div class="full"><button type="submit" class="button">신청하기</button></div>
 <div class="full" id="result" role="status" tabindex="-1" hidden></div>
