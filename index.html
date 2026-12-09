@@ -81,6 +81,10 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <label class="full">공사할 현장<input name="site" maxlength="180" required></label>
 <label>현장 구분<select name="type" required><option value="" selected disabled>선택해 주세요</option><option>아파트</option><option>주택</option><option>빌라·다세대</option><option>오피스텔</option><option>상가</option><option>사무실</option><option>기타</option></select></label>
 <label>평형(평)<input name="area" type="number" min="0.1" step="any" inputmode="decimal" required></label>
+<label>희망 미팅 날짜<input name="meetingDate" type="date" required></label>
+<label>희망 미팅 시간<input name="meetingTime" type="time" required></label>
+<label>공사 시작일<input name="workStart" type="date"></label>
+<label>공사 마감일<input name="workEnd" type="date"></label>
 <label class="full">공사 계획<textarea name="description" required rows="4" maxlength="1500"></textarea></label>
 <label class="full">현장 사진·도면 (선택)<input id="attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="file-hint"><span class="hint" id="file-hint">JPG, PNG, WebP, PDF · 최대 5개, 파일당 10MB</span></label>
 <div class="full"><button type="submit" class="button">신청하기</button></div>
@@ -105,21 +109,123 @@ files.addEventListener('change', () => {
   files.setCustomValidity(error);
   if (error) files.reportValidity();
 });
-form.addEventListener('input', () => { result.hidden = true; });
-form.addEventListener('submit', event => {
+const {workStart, workEnd} = form.elements;
+function validateWorkDates() {
+  workEnd.min = workStart.value;
+  workEnd.setCustomValidity(workStart.value && workEnd.value && workEnd.value < workStart.value
+    ? '공사 마감일을 시작일과 같거나 이후로 선택해 주세요.'
+    : '');
+}
+workStart.addEventListener('input', validateWorkDates);
+workEnd.addEventListener('input', validateWorkDates);
+form.addEventListener('reset', () => queueMicrotask(validateWorkDates));
+const endpoint = '';
+const submitButton = form.querySelector('button[type="submit"]');
+let pending = false;
+let requestId = '';
+
+form.addEventListener('input', () => {
+  if (!pending) {
+    requestId = '';
+    result.hidden = true;
+  }
+});
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(form);
-  const phone = data.get('phone').replace(/\D/g, '');
-  if (phone.length < 7) {
+  if (pending) return;
+
+  const fields = new FormData(form);
+  if (fields.get('phone').replace(/\D/g, '').length < 7) {
     form.elements.phone.setCustomValidity('전화번호를 숫자 7자리 이상 입력해 주세요.');
     form.elements.phone.reportValidity();
     return;
   }
-  result.textContent = '입력 확인 완료 · ' + data.get('type') + ' ' + data.get('area') + '평 · 첨부 ' + files.files.length + '개. 현재 저장 연결을 준비 중이라 신청이 접수되지 않았습니다.';
-  result.hidden = false;
-  result.focus();
+  if (!endpoint) {
+    showResult('현재 저장 연결을 준비 중이라 신청이 접수되지 않았습니다.');
+    return;
+  }
+  const selected = Array.from(files.files);
+  const data = Object.fromEntries(fields);
+  requestId ||= crypto.randomUUID();
+  data.id = requestId;
+  pending = true;
+  submitButton.disabled = true;
+  form.setAttribute('aria-busy', 'true');
+  showResult('신청 내용을 저장하고 있습니다.', false);
+  const controls = Array.from(form.elements).filter(control => control !== submitButton);
+  controls.forEach(control => { control.disabled = true; });
+  try {
+    data.files = await Promise.all(selected.map(async file => ({
+      name: file.name,
+      base64: await readBase64(file),
+    })));
+    await sendInquiry(data);
+    form.reset();
+    requestId = '';
+    showResult('신청이 접수되었습니다. 입력하신 전화번호로 연락드리겠습니다.');
+  } catch {
+    showResult('접수 결과를 확인하지 못했습니다. 입력 내용이 유지되니 다시 신청해 주세요.');
+  } finally {
+    pending = false;
+    submitButton.disabled = false;
+    controls.forEach(control => { control.disabled = false; });
+    form.removeAttribute('aria-busy');
+  }
 });
 form.elements.phone.addEventListener('input', () => form.elements.phone.setCustomValidity(''));
+
+function showResult(message, focus = true) {
+  result.textContent = message;
+  result.hidden = false;
+  if (focus) result.focus();
+}
+
+function readBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener('load', () => resolve(reader.result.split(',')[1]));
+    reader.addEventListener('error', reject);
+    reader.addEventListener('abort', reject);
+    reader.readAsDataURL(file);
+  });
+}
+
+function sendInquiry(data) {
+  return new Promise((resolve, reject) => {
+    const frame = document.createElement('iframe');
+    frame.name = 'inquiry-' + data.id;
+    frame.hidden = true;
+    frame.title = '접수 확인';
+    const transport = document.createElement('form');
+    transport.hidden = true;
+    transport.action = endpoint;
+    transport.method = 'POST';
+    transport.target = frame.name;
+    const payload = document.createElement('input');
+    payload.type = 'hidden';
+    payload.name = 'payload';
+    payload.value = JSON.stringify(data);
+    transport.append(payload);
+    function finish(ok) {
+      clearTimeout(timeout);
+      window.removeEventListener('message', receive);
+      transport.remove();
+      frame.remove();
+      if (ok) resolve();
+      else reject(new Error('접수 결과를 확인하지 못했습니다.'));
+    }
+    function receive(event) {
+      if (!/^https:\/\/(?:[a-z0-9-]+\.)?googleusercontent\.com$/.test(event.origin)) return;
+      if (event.data?.kind === 'interio-inquiry' && event.data.id === data.id) {
+        finish(event.data.ok === true);
+      }
+    }
+    const timeout = setTimeout(() => finish(false), 90000);
+    window.addEventListener('message', receive);
+    document.body.append(frame, transport);
+    transport.submit();
+  });
+}
 </script>
 </body>
 </html>
