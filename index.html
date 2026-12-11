@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>더공감셀프인테리어 | 신청서 작성</title>
+<title>더공감셀프인테리어 | 견적 검토와 현장 상담</title>
 <meta name="description" content="20년 현장 경력을 바탕으로 견적 검토부터 공정 조율, 현장 마무리까지 셀프인테리어를 돕습니다.">
 <style>
 :root{color-scheme:light;--ink:#24251e;--green:#253e32;--cream:#f7f4ed;--line:#dedad0;--muted:#565950}
@@ -11,7 +11,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--cream);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.65}
 .wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto}
-header{border-bottom:1px solid var(--line)}
+html{scroll-padding-top:var(--nav-height,75px);scroll-padding-bottom:var(--call-height,96px)}
+body{padding-bottom:var(--call-height,96px)}
+header{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--line)}
 nav{min-height:74px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.025em}
@@ -24,7 +26,10 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(2.25rem,4.6vw,4.1rem);letter-spacing:-.085em;line-height:1.2;margin-block:14px 20px;word-break:keep-all}
 .hero p:not(.eyebrow){color:var(--muted);max-width:31rem;word-break:keep-all}
-.hero .button{margin-top:25px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.phone-link{gap:9px;white-space:nowrap}
+.phone-link span{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.hero-actions .button{width:100%}}
 figure{position:relative;background:#c1a78c;min-height:390px;overflow:hidden;border-radius:5px}
 figure img{width:100%;height:100%;position:absolute;object-fit:cover}
 .services{background:#eeebe2;border-block:1px solid var(--line);padding-block:38px 46px}
@@ -43,7 +48,19 @@ textarea{resize:vertical}
 .full{grid-column:1/-1}
 .hint{font-size:.85rem;color:var(--muted);font-weight:400}
 #result{padding:13px;background:#e8eee5;border-radius:4px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.9rem}
+footer{position:fixed;inset:auto 0 0;z-index:10;background:var(--green);color:white;padding:12px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #16251b18}
+.call-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.call-bar p{font-size:1.08rem;font-weight:700;word-break:keep-all}
+.call-bar .phone-link{background:var(--cream);color:var(--green);padding:10px 20px}
+.call-bar .phone-link:hover{background:#e6e9e0}
+.call-bar .phone-link span{font-size:1.15rem}
+@media(max-width:720px){
+  .call-bar{flex-direction:column;gap:7px;text-align:center}
+  .call-bar p{font-size:.88rem;letter-spacing:-.035em}
+  .call-bar .phone-link{width:100%;padding:7px 10px}
+  header nav{min-height:62px;gap:8px}
+  .links .button{white-space:nowrap}
+}
 @media(max-width:800px){.hero,.meeting{grid-template-columns:1fr;gap:26px}.hero{padding-block:32px}.meeting{padding-block:40px}figure{min-height:330px}}
 @media(max-width:540px){.wrap{width:calc(100% - 36px)}.links>a:first-child{display:none}.links .button{padding:8px 10px;font-size:.86rem}.brand{font-size:.88rem}.cards,form{grid-template-columns:1fr;gap:16px}form{padding:17px}figure{min-height:235px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -53,28 +70,31 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <body>
 <header><nav class="wrap" aria-label="주 메뉴">
 <a href="#top" class="brand"><span class="mark" aria-hidden="true">i</span>더공감셀프인테리어</a>
-<div class="links"><a href="#services">공정별 지원</a><a class="button outline" href="#meeting">신청서 작성</a></div>
+<div class="links"><a href="#services">상담 내용</a><a class="button outline" href="#meeting">신청서 작성</a></div>
 </nav></header>
 <main id="top">
 <section class="hero wrap" aria-labelledby="hero-title">
 <div>
-<p class="eyebrow">인테리어 사업·현장 경력 20년</p>
-<h1 id="hero-title">셀프인테리어,<br>막히는 공정마다<br>함께 풀어갑니다</h1>
-<p>공사 범위와 견적을 검토하고, 업체별 작업 순서와 마감 기준을 잡아드립니다. 현장에 손이 필요한 경우에는 직접 만나 필요한 작업과 마무리를 함께합니다.</p>
-<a class="button" href="#meeting">신청서 작성</a>
+<p class="eyebrow">현장 경력 20년 · 제가 직접 상담합니다</p>
+<h1 id="hero-title" style="font-size:clamp(1.65rem,8.3vw,3.15rem)">셀프인테리어,<br>어디까지 직접 해야<br>돈을 아낄까요?</h1>
+<p>직접 해도 좋은 일과 전문가에게 맡기는 게 더 경제적인 일을 나눠드립니다. 견적서에 빠진 비용부터 공사 순서까지 함께 짚고, 혼자 하기 어려운 마무리는 현장에서 직접 돕습니다.</p>
+<div class="hero-actions">
+<a class="button phone-link" href="tel:01043748204">전화 문의 <span>010-4374-8204</span></a>
+<a class="button outline" href="#meeting">전화 상담 신청하기</a>
+</div>
 </div>
 <figure><img alt="자연광이 드는 거실과 우드톤 인테리어" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"></figure>
 </section>
 <section id="services" class="services" aria-labelledby="service-title"><div class="wrap">
-<h2 id="service-title">어떤 단계에서 도움을 받을 수 있나요?</h2>
+<h2 id="service-title">이럴 때 전화 주세요</h2>
 <div class="cards">
-<article><h3>착공 전 · 공사 범위와 견적</h3><p>예산에 맞춰 공사 범위를 정하고, 견적서에서 빠진 항목과 추가비가 생길 조건을 살펴드립니다.</p></article>
-<article><h3>공사 중 · 공정 순서와 현장 대응</h3><p>철거부터 마감까지 업체가 들어오는 순서를 잡고, 예상 밖 추가공사나 작업 간섭이 생기면 현장 상황을 함께 확인합니다.</p></article>
-<article><h3>마무리 · 현장 지원과 점검</h3><p>혼자 마무리하기 어려운 작업은 현장에서 함께 진행하고, 잔금 전에 확인할 마감과 보수 항목을 정리합니다.</p></article>
+<article><h3>“싼 견적을 골라도 될까요?”</h3><p>철거비에 폐기물 처리비까지 포함됐는지, 자재비 외에 따로 낼 돈은 없는지 두 견적을 같은 조건으로 비교해 드립니다.</p></article>
+<article><h3>“도배가 먼저예요, 바닥이 먼저예요?”</h3><p>바닥재 종류와 입주 날짜에 맞춰 공사 순서를 잡아드립니다. 각 업체에 언제 무엇을 요청할지도 함께 정리합니다.</p></article>
+<article><h3>“이 상태로 잔금을 줘도 될까요?”</h3><p>마감이 덜 된 곳과 보수할 부분을 함께 확인합니다. 혼자 끝내기 어려운 작업은 현장에서 직접 도와드립니다.</p></article>
 </div></div></section>
 <section id="meeting" class="meeting wrap" aria-labelledby="meeting-title">
 <div class="intro"><h2 id="meeting-title">신청서 작성</h2>
-<p>공사할 공간과 계획을 알려주세요. 요청 내용을 바탕으로 미팅 일정과 지원 범위를 안내드립니다.</p>
+<p>견적서나 공사 일정이 없어도 괜찮습니다. 필수 항목 5개를 적고 개인정보 수집에 동의해 주세요. 제가 확인하고 직접 전화드리겠습니다.</p>
 </div>
 <form id="inquiry">
 <label><span>고객 성함 <span class="field-required">(필수)</span></span><input name="name" maxlength="50" required></label>
@@ -89,24 +109,37 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <label class="full"><span>공사 계획 <span class="field-optional">(선택)</span></span><textarea name="description" rows="4" maxlength="1500"></textarea></label>
 <label class="full"><span>현장 사진·도면 <span class="field-optional">(선택)</span></span><input id="attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="file-hint"><span class="hint" id="file-hint">JPG, PNG, WebP, PDF · 최대 5개, 파일당 10MB</span></label>
 <fieldset class="full privacy" aria-label="개인정보 수집·이용 동의">
-<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label>
-<details class="privacy-details"><summary>내용보기</summary>
-<ul id="privacy-terms">
+<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label><details class="privacy-details"><summary>내용보기</summary><ul id="privacy-terms">
 <li><strong>수집·이용 목적</strong> · 신청 확인, 연락 및 미팅 일정 조율</li>
 <li><strong>필수 항목</strong> · 성함, 전화번호, 공사 현장, 현장 구분, 평형</li>
 <li><strong>선택 항목</strong> · 희망 미팅 날짜·시간, 공사 시작일·마감일, 공사 계획, 첨부파일</li>
 <li><strong>보유·이용 기간</strong> · 신청에 대한 상담 및 미팅 조율이 종료될 때까지</li>
 <li><strong>동의 거부</strong> · 동의를 거부할 수 있으며, 거부 시 이 신청서를 제출할 수 없습니다. 선택 항목은 비워도 됩니다.</li>
-</ul>
-</details>
+</ul></details>
 </fieldset>
 <div class="full"><button type="submit" class="button">신청하기</button></div>
 <div class="full" id="result" role="status" tabindex="-1" hidden></div>
 </form>
 </section>
 </main>
-<footer><div class="wrap">셀프인테리어 파트너</div></footer>
+<footer>
+  <div class="wrap call-bar">
+    <p>“주방만 고치고 싶은데요.” 이렇게 시작하셔도 됩니다.</p>
+    <a class="button phone-link" href="tel:01043748204">전화 문의 <span>010-4374-8204</span></a>
+  </div>
+</footer>
 <script>
+const header = document.querySelector('header');
+const footer = document.querySelector('footer');
+function updateBarHeights() {
+  const style = document.documentElement.style;
+  style.setProperty('--nav-height', header.offsetHeight + 'px');
+  style.setProperty('--call-height', footer.offsetHeight + 'px');
+}
+updateBarHeights();
+const barObserver = new ResizeObserver(updateBarHeights);
+barObserver.observe(header);
+barObserver.observe(footer);
 const form = document.querySelector('#inquiry');
 const files = document.querySelector('#attachments');
 const result = document.querySelector('#result');
@@ -132,7 +165,7 @@ function validateWorkDates() {
 workStart.addEventListener('input', validateWorkDates);
 workEnd.addEventListener('input', validateWorkDates);
 form.addEventListener('reset', () => queueMicrotask(validateWorkDates));
-const endpoint = '';
+const endpoint = 'https://script.google.com/macros/s/AKfycbyfCZQMTGSaZIJclWgxvcicw5AShaVDK9-pPRXVo215P4UElNkFZGhsRxPTe0_Osci0KA/exec';
 const submitButton = form.querySelector('button[type="submit"]');
 let pending = false;
 let requestId = '';
@@ -154,13 +187,14 @@ form.addEventListener('submit', async event => {
     return;
   }
   if (!endpoint) {
-    showResult('현재 저장 연결을 준비 중이라 신청이 접수되지 않았습니다.');
+    showResult('접수 서버에 연결되지 않았습니다. 전화 문의를 이용해 주세요.');
     return;
   }
   const selected = Array.from(files.files);
   const data = Object.fromEntries(fields);
   requestId ||= crypto.randomUUID();
   data.id = requestId;
+  data.origin = location.origin;
   pending = true;
   submitButton.disabled = true;
   form.setAttribute('aria-busy', 'true');
