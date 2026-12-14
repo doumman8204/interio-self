@@ -99,6 +99,7 @@ footer{position:fixed;inset:auto 0 0;z-index:10;background:var(--green);color:wh
 <form id="inquiry">
 <label><span>고객 성함 <span class="field-required">(필수)</span></span><input name="name" maxlength="50" required></label>
 <label><span>전화번호 <span class="field-required">(필수)</span></span><input name="phone" type="tel" maxlength="20" pattern="[0-9+\s\-]{7,20}" title="숫자, 공백, 하이픈을 사용해 7자 이상 입력해 주세요." required></label>
+<label class="full"><span>이메일 <span class="field-optional">(선택)</span></span><input name="email" type="email" autocomplete="email" maxlength="160" pattern="[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+" title="이메일 주소 한 개를 입력하거나 비워 두세요."><span class="hint">입력하시면 접수 확인 메일을 보내드립니다.</span></label>
 <label class="full"><span>공사할 현장 <span class="field-required">(필수)</span></span><input name="site" maxlength="180" required></label>
 <label><span>현장 구분 <span class="field-required">(필수)</span></span><select name="type" required><option value="" selected disabled>선택해 주세요</option><option>아파트</option><option>주택</option><option>빌라·다세대</option><option>오피스텔</option><option>상가</option><option>사무실</option><option>기타</option></select></label>
 <label><span>평형(평) <span class="field-required">(필수)</span></span><input name="area" type="number" min="0.1" step="any" inputmode="decimal" required></label>
@@ -112,7 +113,7 @@ footer{position:fixed;inset:auto 0 0;z-index:10;background:var(--green);color:wh
 <label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label><details class="privacy-details"><summary>내용보기</summary><ul id="privacy-terms">
 <li><strong>수집·이용 목적</strong> · 신청 확인, 연락 및 미팅 일정 조율</li>
 <li><strong>필수 항목</strong> · 성함, 전화번호, 공사 현장, 현장 구분, 평형</li>
-<li><strong>선택 항목</strong> · 희망 미팅 날짜·시간, 공사 시작일·마감일, 공사 계획, 첨부파일</li>
+<li><strong>선택 항목</strong> · 이메일(접수 확인 메일 발송용), 희망 미팅 날짜·시간, 공사 시작일·마감일, 공사 계획, 첨부파일</li>
 <li><strong>보유·이용 기간</strong> · 신청에 대한 상담 및 미팅 조율이 종료될 때까지</li>
 <li><strong>동의 거부</strong> · 동의를 거부할 수 있으며, 거부 시 이 신청서를 제출할 수 없습니다. 선택 항목은 비워도 됩니다.</li>
 </ul></details>
