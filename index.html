@@ -41,7 +41,7 @@ h2{font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.065em;line-height:1.3;wo
 .intro h2{margin-bottom:12px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:17px;background:#fffdf8;padding:25px;border:1px solid var(--line);border-radius:5px}
 label{display:grid;gap:6px;font-weight:700;font-size:.92rem;height:fit-content}
-.field-required{color:#b42318}.field-optional{color:#185abd}
+.field-required{color:#c82020;font-weight:700}
 input,select,textarea{min-width:0;width:100%;background:white;color:var(--ink);border:1px solid #abaea2;border-radius:4px;padding:10px 12px;font:inherit;font-weight:400}
 textarea{resize:vertical}
 :focus-visible{outline:3px solid #668369;outline-offset:3px}
@@ -94,26 +94,19 @@ footer{position:fixed;inset:auto 0 0;z-index:10;background:var(--green);color:wh
 </div></div></section>
 <section id="meeting" class="meeting wrap" aria-labelledby="meeting-title">
 <div class="intro"><h2 id="meeting-title">신청서 작성</h2>
-<p>견적서나 공사 일정이 없어도 괜찮습니다. 필수 항목 5개를 적고 개인정보 수집에 동의해 주세요. 제가 확인하고 직접 전화드리겠습니다.</p>
+<p>성함과 전화번호를 남겨 주세요. 내용을 확인하고 직접 전화드리겠습니다.</p>
 </div>
 <form id="inquiry">
-<label><span>고객 성함 <span class="field-required">(필수)</span></span><input name="name" maxlength="50" required></label>
-<label><span>전화번호 <span class="field-required">(필수)</span></span><input name="phone" type="tel" maxlength="20" pattern="[0-9+\s\-]{7,20}" title="숫자, 공백, 하이픈을 사용해 7자 이상 입력해 주세요." required></label>
-<label class="full"><span>이메일 <span class="field-optional">(선택)</span></span><input name="email" type="email" autocomplete="email" maxlength="160" pattern="[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)+" title="이메일 주소 한 개를 입력하거나 비워 두세요."><span class="hint">입력하시면 접수 확인 메일을 보내드립니다.</span></label>
-<label class="full"><span>공사할 현장 <span class="field-required">(필수)</span></span><input name="site" maxlength="180" required></label>
-<label><span>현장 구분 <span class="field-required">(필수)</span></span><select name="type" required><option value="" selected disabled>선택해 주세요</option><option>아파트</option><option>주택</option><option>빌라·다세대</option><option>오피스텔</option><option>상가</option><option>사무실</option><option>기타</option></select></label>
-<label><span>평형(평) <span class="field-required">(필수)</span></span><input name="area" type="number" min="0.1" step="any" inputmode="decimal" required></label>
-<label><span>희망 미팅 날짜 <span class="field-optional">(선택)</span></span><input name="meetingDate" type="date"></label>
-<label><span>희망 미팅 시간 <span class="field-optional">(선택)</span></span><input name="meetingTime" type="time"></label>
-<label><span>공사 시작일 <span class="field-optional">(선택)</span></span><input name="workStart" type="date"></label>
-<label><span>공사 마감일 <span class="field-optional">(선택)</span></span><input name="workEnd" type="date"></label>
-<label class="full"><span>공사 계획 <span class="field-optional">(선택)</span></span><textarea name="description" rows="4" maxlength="1500"></textarea></label>
-<label class="full"><span>현장 사진·도면 <span class="field-optional">(선택)</span></span><input id="attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="file-hint"><span class="hint" id="file-hint">JPG, PNG, WebP, PDF · 최대 5개, 파일당 10MB</span></label>
+<label><span>고객 성함 <span class="field-required" aria-hidden="true">*</span></span><input name="name" maxlength="50" required></label>
+<label><span>전화번호 <span class="field-required" aria-hidden="true">*</span></span><input name="phone" type="tel" maxlength="20" pattern="[0-9+\s\-]{7,20}" title="숫자, 공백, 하이픈을 사용해 7자 이상 입력해 주세요." required></label>
+<label class="full"><span>이메일</span><input name="email" type="email" autocomplete="email" maxlength="160" pattern="[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)+" title="이메일 주소 한 개를 입력하거나 비워 두세요."><span class="hint">입력하시면 접수 확인 메일을 보내드립니다.</span></label>
+<label class="full"><span>공사 계획</span><textarea name="description" rows="4" maxlength="1500"></textarea></label>
+<label class="full"><span>현장 사진·도면</span><input id="attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="file-hint"><span class="hint" id="file-hint">JPG, PNG, WebP, PDF · 최대 5개, 파일당 10MB</span></label>
 <fieldset class="full privacy" aria-label="개인정보 수집·이용 동의">
-<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다 <span class="field-required">(필수)</span></span></label><details class="privacy-details"><summary>내용보기</summary><ul id="privacy-terms">
+<label class="privacy-check"><input type="checkbox" name="privacyConsent" value="2026-12-09" required><span>개인정보 수집·이용에 동의합니다</span></label><details class="privacy-details"><summary>내용보기</summary><ul id="privacy-terms">
 <li><strong>수집·이용 목적</strong> · 신청 확인, 연락 및 미팅 일정 조율</li>
-<li><strong>필수 항목</strong> · 성함, 전화번호, 공사 현장, 현장 구분, 평형</li>
-<li><strong>선택 항목</strong> · 이메일(접수 확인 메일 발송용), 희망 미팅 날짜·시간, 공사 시작일·마감일, 공사 계획, 첨부파일</li>
+<li><strong>필수 항목</strong> · 성함, 전화번호</li>
+<li><strong>선택 항목</strong> · 이메일(접수 확인 메일 발송용), 공사 계획, 첨부파일</li>
 <li><strong>보유·이용 기간</strong> · 신청에 대한 상담 및 미팅 조율이 종료될 때까지</li>
 <li><strong>동의 거부</strong> · 동의를 거부할 수 있으며, 거부 시 이 신청서를 제출할 수 없습니다. 선택 항목은 비워도 됩니다.</li>
 </ul></details>
@@ -156,16 +149,6 @@ files.addEventListener('change', () => {
   files.setCustomValidity(error);
   if (error) files.reportValidity();
 });
-const {workStart, workEnd} = form.elements;
-function validateWorkDates() {
-  workEnd.min = workStart.value;
-  workEnd.setCustomValidity(workStart.value && workEnd.value && workEnd.value < workStart.value
-    ? '공사 마감일을 시작일과 같거나 이후로 선택해 주세요.'
-    : '');
-}
-workStart.addEventListener('input', validateWorkDates);
-workEnd.addEventListener('input', validateWorkDates);
-form.addEventListener('reset', () => queueMicrotask(validateWorkDates));
 const endpoint = 'https://script.google.com/macros/s/AKfycbyfCZQMTGSaZIJclWgxvcicw5AShaVDK9-pPRXVo215P4UElNkFZGhsRxPTe0_Osci0KA/exec';
 const submitButton = form.querySelector('button[type="submit"]');
 let pending = false;
